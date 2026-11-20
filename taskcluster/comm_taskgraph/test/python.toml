@@ -5,4 +5,6 @@ subsuite = "comm_taskgraph"
 
 ["test_shippable_repacks.py"]
 
+["test_target_tasks.py"]
+
 ["test_try_option_syntax.py"]

@@ -13,6 +13,9 @@ from gecko_taskgraph.target_tasks import (
     standard_filter,
     target_tasks_enterprise_firefox,
     target_tasks_enterprise_firefox_with_tests,
+    target_tasks_promote_desktop,
+    target_tasks_push_desktop,
+    target_tasks_ship_desktop,
 )
 
 from comm_taskgraph.try_option_syntax import _try_cc_option_syntax
@@ -120,3 +123,25 @@ def target_tasks_enterprise_thunderbird_with_tests(full_task_graph, parameters, 
         parameters,
         target_tasks_enterprise_firefox_with_tests(full_task_graph, parameters, graph_config),
     )
+
+
+# Thunderbird Enterprise reuses the generic, release_product-driven desktop
+# phase selectors, like Firefox Enterprise does in gecko_taskgraph. These thin
+# wrappers give the release promotion flavors clear, product-specific names and
+# a place to diverge from desktop if needed.
+@register_target_task("promote_thunderbird_enterprise_tasks")
+def target_tasks_promote_thunderbird_enterprise(full_task_graph, parameters, graph_config):
+    """Select the promote-phase tasks for a Thunderbird Enterprise release."""
+    return target_tasks_promote_desktop(full_task_graph, parameters, graph_config)
+
+
+@register_target_task("push_thunderbird_enterprise_tasks")
+def target_tasks_push_thunderbird_enterprise(full_task_graph, parameters, graph_config):
+    """Select the push-phase tasks for a Thunderbird Enterprise release."""
+    return target_tasks_push_desktop(full_task_graph, parameters, graph_config)
+
+
+@register_target_task("ship_thunderbird_enterprise_tasks")
+def target_tasks_ship_thunderbird_enterprise(full_task_graph, parameters, graph_config):
+    """Select the ship-phase tasks for a Thunderbird Enterprise release."""
+    return target_tasks_ship_desktop(full_task_graph, parameters, graph_config)
