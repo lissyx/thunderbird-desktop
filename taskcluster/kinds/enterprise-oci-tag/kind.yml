@@ -26,7 +26,6 @@ transforms:
 task-defaults:
     run-on-projects: [enterprise-thunderbird]
     shipping-product: thunderbird-enterprise
-    # Thunderbird Enterprise repacks are scheduled by the decision task.
-    shipping-phase: build
+    shipping-phase: ship
     treeherder:
         platform: thunderbird-release-enterprise/opt

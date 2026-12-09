@@ -45,6 +45,8 @@ tasks:
                 - enterprise-repack-repackage-pkg-notarization
             with-attributes:
                 shipping_product: thunderbird-enterprise
+        shipping-product: thunderbird-enterprise
+        shipping-phase: promote
         index:
             type: shippable
         run-on-projects: [enterprise-thunderbird]

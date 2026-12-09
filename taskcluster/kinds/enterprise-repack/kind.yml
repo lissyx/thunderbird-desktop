@@ -37,7 +37,7 @@ transforms:
 task-defaults:
     run-on-projects: ["enterprise-thunderbird"]
     shipping-product: thunderbird-enterprise
-    shipping-phase: build
+    shipping-phase: promote
     worker:
         env:
             LINUX_DEST_DIR: "thunderbird"

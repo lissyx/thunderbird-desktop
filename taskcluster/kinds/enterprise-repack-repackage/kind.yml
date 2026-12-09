@@ -39,6 +39,7 @@ transforms:
     - gecko_taskgraph.transforms.task
 
 task-defaults:
+    shipping-phase: promote
     mozharness:
         config-paths:
             - comm/testing/mozharness/configs

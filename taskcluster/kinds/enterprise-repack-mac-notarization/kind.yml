@@ -30,3 +30,4 @@ transforms:
 
 task-defaults:
     shipping-product: thunderbird-enterprise
+    shipping-phase: promote

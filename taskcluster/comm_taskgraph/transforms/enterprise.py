@@ -61,10 +61,22 @@ def maybe_repackage_routes(config, jobs):
         yield from jobs
 
 
+def is_partner_repack(config, job):
+    """Whether the job is part of a partner repack, made from an enterprise
+    repack: the tasks of the enterprise-repack and enterprise-oci kinds, and
+    those of shared kinds that depend on an enterprise-repack task."""
+    if config.kind.startswith(("enterprise-repack", "enterprise-oci")):
+        return True
+    return any(kind.startswith("enterprise-repack") for kind in job.get("dependencies", {}))
+
+
 @transforms.add
 def rewrite_shipping_phase(config, jobs):
+    """Thunderbird Enterprise builds, localization and repackages are built on
+    push: they are in the build phase, like Firefox Enterprise's. The partner
+    repacks keep the release promotion phases of their kinds, as in gecko."""
     for job in jobs:
-        if "enterprise" in config.params["project"]:
+        if "enterprise" in config.params["project"] and not is_partner_repack(config, job):
             if job.get("shipping-phase"):
                 job["shipping-phase"] = "build"
             elif job.get("attributes", {}).get("shipping-phase"):
