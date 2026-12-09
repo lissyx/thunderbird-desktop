@@ -219,3 +219,19 @@ def use_comm_repository_in_release_definition(config, jobs):
             "task-reference": json.dumps(definition, separators=(",", ":"))
         }
         yield job
+
+
+@transforms.add
+def use_gecko_source(config, tasks):
+    """Point the source of the tasks at the Firefox Enterprise kind they reuse,
+    in the gecko repository.
+
+    The Thunderbird Enterprise graph is generated from an enterprise-firefox
+    push. shipitscript creates the release of a maybe-release task in the
+    repository of its source, at the gecko revision the cron job ran on.
+    """
+    for task in tasks:
+        task["task"]["metadata"]["source"] = config.params.file_url(
+            f"taskcluster/kinds/{config.kind}", pretty=True
+        )
+        yield task

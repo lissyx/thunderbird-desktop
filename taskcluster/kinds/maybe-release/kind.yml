@@ -1,0 +1,29 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+---
+loader: comm_taskgraph.loader.merge:loader
+only-for-project:
+    - enterprise-thunderbird
+    - enterprise-thunderbird-try
+reference-base-path: taskcluster/kinds
+
+reference-tasks:
+    - firefox-enterprise
+
+transforms:
+    - comm_taskgraph.transforms.enterprise:override_with_task_defaults
+    - taskgraph.transforms.task_context
+    - gecko_taskgraph.transforms.task:transforms
+    - comm_taskgraph.transforms.enterprise:use_gecko_source
+
+# Applied over the Firefox Enterprise task by override_with_task_defaults: the
+# daily-releases-enterprise cron job asks Ship-It whether to start a
+# Thunderbird Enterprise release, as it does for Firefox Enterprise.
+task-defaults:
+    name: thunderbird-enterprise
+    shipping-product: thunderbird-enterprise
+    worker:
+        phase: ship_thunderbird_ent
+    treeherder:
+        platform: thunderbird-release-enterprise/opt
