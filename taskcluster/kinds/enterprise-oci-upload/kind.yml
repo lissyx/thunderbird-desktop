@@ -11,6 +11,7 @@ reference-base-path: taskcluster/kinds
 kind-dependencies:
     - enterprise-repack-repackage-signing
     - repackage-signing-msi
+    - repackage-signing-msix
     - repackage-deb
     - enterprise-repack-repackage-pkg-notarization
     - enterprise-repack-repackage-pkg-signing

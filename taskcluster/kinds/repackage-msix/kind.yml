@@ -15,6 +15,8 @@ kind-dependencies:
     # We're going to generate tasks based on this.  We `depend` on and fetch the package from this.
     - build-signing
     - toolchain
+    # Fanned out per partner repack by gecko_taskgraph.transforms.repackage.
+    - enterprise-repack
 
 only-for-build-platforms:
     - win32/opt
@@ -22,11 +24,14 @@ only-for-build-platforms:
     - win64/debug
     - win32-shippable/opt
     - win64-shippable/opt
+    - win64-aarch64-enterprise-shippable/opt
 
 tasks:
     repackage-msix:
         from-deps:
-            group-by: platform
+            # One task per dependency, so the enterprise repacks each get
+            # their own.
+            group-by: single-with-filters
         worker-type: b-linux
         worker:
             max-run-time: 2700
@@ -54,26 +59,36 @@ tasks:
         msix:
             vendor: Mozilla Thunderbird
             channel:
-                by-release-type:
-                    beta.*: beta
-                    release.*: official
-                    esr.*: esr
-                    default: nightly
+                by-shipping-product:
+                    thunderbird-enterprise:
+                        by-release-type:
+                            release-enterprise: release-enterprise
+                            beta-enterprise: beta-enterprise
+                            default: nightly-enterprise
+                    default:
+                        by-release-type:
+                            beta.*: beta
+                            release.*: official
+                            esr.*: esr
+                            default: nightly
             identity-name:
-                by-package-format:
-                    msix:
-                        by-release-type:
-                            beta.*: MozillaThunderbirdBeta
-                            release.*: MozillaThunderbird
-                            esr.*: MozillaThunderbird
-                            default: MozillaThunderbirdDaily
-                    msix-store:
-                        by-release-type:
-                            beta.*: ThunderbirdBeta
-                            release.*: MozillaThunderbirdRelease
-                            esr.*: MZLA
-                            default: ThunderbirdDaily
-                    default: TBIRD
+                by-shipping-product:
+                    thunderbird-enterprise: MozillaThunderbirdEnterprise
+                    default:
+                        by-package-format:
+                            msix:
+                                by-release-type:
+                                    beta.*: MozillaThunderbirdBeta
+                                    release.*: MozillaThunderbird
+                                    esr.*: MozillaThunderbird
+                                    default: MozillaThunderbirdDaily
+                            msix-store:
+                                by-release-type:
+                                    beta.*: ThunderbirdBeta
+                                    release.*: MozillaThunderbirdRelease
+                                    esr.*: MZLA
+                                    default: ThunderbirdDaily
+                            default: TBIRD
             publisher:
                 by-package-format:
                     msix:

@@ -95,6 +95,8 @@ treeherder:
         'Rpk': 'Classic repacks'
         'MSI-Ent': "MSI Enterprise repacks"
         'MSIs-Ent': "MSI signed Enterprise repacks"
+        'MSIX-Ent': "MSIX Enterprise repacks"
+        'MSIXs-Ent': "MSIX signed Enterprise repacks"
         'DEB-Ent': "Debian Enterprise repacks"
         'BMS-Ent': "Mac pkg signing for Enterprise repacks"
         'BMN-Ent': "Mac pkg notarization for Enterprise repacks"

@@ -26,6 +26,7 @@ only-for-build-platforms:
     - linux64-aarch64-enterprise-shippable/opt
     - macosx64-enterprise-shippable/opt
     - win64-enterprise-shippable/opt
+    - win64-aarch64-enterprise-shippable/opt
 
 transforms:
     - comm_taskgraph.transforms.enterprise:rewrite_mozharness_configs

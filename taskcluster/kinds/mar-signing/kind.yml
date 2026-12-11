@@ -27,6 +27,7 @@ only-for-build-platforms:
     - win64-shippable/opt
     - win64-aarch64-shippable/opt
     - win64-enterprise-shippable/opt
+    - win64-aarch64-enterprise-shippable/opt
 
 tasks:
     mar-signing:

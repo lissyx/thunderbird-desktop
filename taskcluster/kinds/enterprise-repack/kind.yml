@@ -23,6 +23,7 @@ reference-tasks:
     - linux64-aarch64-enterprise-shippable
     - macosx64-enterprise-shippable
     - win64-enterprise-shippable
+    - win64-aarch64-enterprise-shippable
 
 transforms:
     - comm_taskgraph.transforms.enterprise:rewrite_shipping_product

@@ -39,6 +39,7 @@ only-for-build-platforms:
     - win64-aarch64-shippable/opt
     - win64-enterprise/opt
     - win64-enterprise-shippable/opt
+    - win64-aarch64-enterprise-shippable/opt
 
 tasks:
     repackage:
@@ -82,12 +83,12 @@ tasks:
                         - repackage/base.py
                         - repackage/tb_win32_sfx_stub.py
                         - repackage/win32_signed.py
-                    win64-enterprise\b.*:
+                    win64(-aarch64)?-enterprise\b.*:
                         - repackage/base.py
                         - repackage/base_enterprise.py
                         - repackage/win32_sfx_stub.py
                         - repackage/win64_signed.py
-                    win64(?!-enterprise)\b.*:
+                    win64(?!(-aarch64)?-enterprise)\b.*:
                         - repackage/base.py
                         - repackage/tb_win32_sfx_stub.py
                         - repackage/win64_signed.py
